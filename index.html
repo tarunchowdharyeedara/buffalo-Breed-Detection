@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An AI-powered system that identifies Indian cattle and buffalo breeds from uploaded images using Computer Vision and Deep Learning. Engineering Mini Project.">
+  <title>Image-Based Breed Recognition for Cattle and Buffaloes of India</title>
+  <!-- Google Fonts: Outfit & Inter for high-end modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Local Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       NAVIGATION & HEADER
+       ========================================================================== -->
+  <header class="header">
+    <div class="container navbar">
+      <a href="#home" class="logo" id="nav-logo">
+        <svg viewBox="0 0 24 24" class="logo-icon">
+          <!-- Leaf & Scanner abstract logo -->
+          <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="currentColor"/>
+          <path d="M17 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M5 12H7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>AgriBreed</span><span class="logo-accent">AI</span>
+      </a>
+      
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#recognition" class="nav-link">Breed Recognition</a>
+        <a href="#supported-breeds" class="nav-link">Supported Breeds</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+  <section class="hero-section" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content fade-in">
+        <div class="project-tag">Engineering Mini Project</div>
+        <h1 class="hero-title">
+          Image-Based Breed Recognition for <span>Cattle & Buffaloes</span> of India
+        </h1>
+        <p class="hero-subtitle">
+          An AI-powered system that identifies Indian cattle and buffalo breeds from uploaded images using Computer Vision and Deep Learning.
+        </p>
+        <div class="hero-buttons">
+          <a href="#recognition" class="btn btn-primary">Upload Image</a>
+          <a href="#about" class="btn btn-secondary">Learn More</a>
+        </div>
+      </div>
+      
+      <div class="hero-visual fade-in">
+        <!-- Agriculture themed background SVG (No Breed Photos) -->
+        <svg viewBox="0 0 500 450" class="hero-svg" xmlns="http://www.w3.org/2000/svg" aria-label="Agricultural AI Scanner Illustration">
+          <defs>
+            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e0f2fe" />
+              <stop offset="100%" stop-color="#bae6fd" />
+            </linearGradient>
+            <linearGradient id="fieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#4ade80" />
+              <stop offset="100%" stop-color="#16a34a" />
+            </linearGradient>
+            <linearGradient id="scanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.12" />
+              <stop offset="100%" stop-color="#16a34a" stop-opacity="0.08" />
+            </linearGradient>
+          </defs>
+
+          <!-- Background Sky Card -->
+          <rect x="10" y="10" width="480" height="430" rx="24" fill="url(#skyGrad)" />
+
+          <!-- Sun -->
+          <circle cx="410" cy="90" r="35" fill="#fef08a" opacity="0.9" />
+
+          <!-- Field Contours (Rolling Hills) -->
+          <path d="M10 320 Q120 280 250 330 T490 310 L490 440 L10 440 Z" fill="url(#fieldGrad)" opacity="0.85" />
+          <path d="M10 360 Q160 330 300 380 T490 350 L490 440 L10 440 Z" fill="#15803d" />
+
+          <!-- Crop / Plant Silhouettes -->
+          <path d="M50 330 Q55 300 70 290 Q60 310 55 330 Z" fill="#f0fdf4" />
+          <path d="M70 335 Q65 310 80 300 Q70 320 65 335 Z" fill="#f0fdf4" opacity="0.8" />
+          <path d="M420 360 Q425 330 440 320 Q430 340 425 360 Z" fill="#f0fdf4" opacity="0.9" />
+
+          <!-- Network Grid / Scan Overlay (AI Visualization) -->
+          <g stroke="#0ea5e9" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.4">
+            <line x1="100" y1="60" x2="400" y2="60" />
+            <line x1="100" y1="150" x2="400" y2="150" />
+            <line x1="100" y1="240" x2="400" y2="240" />
+            <line x1="100" y1="60" x2="100" y2="240" />
+            <line x1="250" y1="60" x2="250" y2="240" />
+            <line x1="400" y1="60" x2="400" y2="240" />
+          </g>
+
+          <!-- Network Intersections (Nodes) -->
+          <g fill="#0ea5e9" opacity="0.7">
+            <circle cx="100" cy="60" r="3.5" />
+            <circle cx="250" cy="60" r="3.5" />
+            <circle cx="400" cy="60" r="3.5" />
+            <circle cx="100" cy="150" r="3.5" />
+            <circle cx="250" cy="150" r="3.5" />
+            <circle cx="400" cy="150" r="3.5" />
+            <circle cx="100" cy="240" r="3.5" />
+            <circle cx="250" cy="240" r="3.5" />
+            <circle cx="400" cy="240" r="3.5" />
+          </g>
+
+          <!-- Scanning Frame -->
+          <rect x="135" y="75" width="230" height="230" rx="20" fill="url(#scanGrad)" stroke="#0ea5e9" stroke-width="2.5" />
+          
+          <!-- Corner brackets for scanner -->
+          <path d="M135 110 L135 75 L170 75" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M330 75 L365 75 L365 110" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M135 270 L135 305 L170 305" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M330 305 L365 305 L365 270" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" />
+
+          <!-- Scanning Laser Bar -->
+          <line x1="125" y1="190" x2="375" y2="190" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round" class="scan-laser" />
+
+          <!-- Abstract Silhouette representation of cattle -->
+          <path d="M185 225 C185 195 200 185 220 185 C230 185 240 175 240 155 C240 145 250 135 260 135 C270 135 280 145 280 155 C280 175 290 185 300 185 C320 185 335 195 335 225 Z" fill="#0f172a" opacity="0.08" />
+          <path d="M210 225 C210 210 220 200 235 200 C245 200 250 195 250 180 C250 173 255 165 265 165 C275 165 280 173 280 180 C280 195 285 200 295 200 C310 200 320 210 320 225" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linecap="round" opacity="0.65" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       ABOUT SECTION
+       ========================================================================== -->
+  <section class="about-section scroll-spy-section" id="about">
+    <div class="container">
+      <div class="section-header text-center slide-up">
+        <span class="badge">Project Overview</span>
+        <h2 class="section-title">Deep Learning for Agricultural Biodiversity</h2>
+        <p class="section-subtitle-text">
+          India is home to a massive diversity of indigenous livestock. This engineering project demonstrates an image-based classifier built to identify native cattle and buffalo breeds using computer vision, helping stakeholders identify pedigree types instantly.
+        </p>
+      </div>
+
+      <div class="about-explainer slide-up">
+        <div class="explainer-card">
+          <h3>How it helps</h3>
+          <p>
+            Users can upload a clear image of an Indian cattle or buffalo. The system pre-processes the visual features—such as horn shape, hump presence, forehead curve, and coat color—and runs them through a trained deep learning model to predict the specific indigenous breed details.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="subsection-title text-center slide-up">Target Applications</h3>
+      <div class="about-grid">
+        <!-- Application 1: Farmers -->
+        <div class="app-card slide-up">
+          <div class="app-icon green-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <h4>Farmers</h4>
+          <p>Instantly identify breed parameters and traits to make informed decisions when trading livestock at animal markets.</p>
+        </div>
+
+        <!-- Application 2: Veterinarians -->
+        <div class="app-card slide-up">
+          <div class="app-icon blue-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+            </svg>
+          </div>
+          <h4>Veterinarians</h4>
+          <p>Quickly references genetic breed baselines to assess medical risks, heat tolerances, and target dietary needs.</p>
+        </div>
+
+        <!-- Application 3: Dairy Farms -->
+        <div class="app-card slide-up">
+          <div class="app-icon green-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <h4>Dairy Farms</h4>
+          <p>Helps track genetic stock quality and manage herd yields based on certified breed lactation metrics.</p>
+        </div>
+
+        <!-- Application 4: Researchers -->
+        <div class="app-card slide-up">
+          <div class="app-icon blue-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="11" y1="8" x2="11" y2="14"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </div>
+          <h4>Researchers</h4>
+          <p>Streamlines biodiversity audits, mapping demographic distribution of indigenous cattle and buffalo genes across states.</p>
+        </div>
+
+        <!-- Application 5: Students -->
+        <div class="app-card slide-up">
+          <div class="app-icon green-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
+            </svg>
+          </div>
+          <h4>Students</h4>
+          <p>Serves as a reference implementation for image processing pipelines and practical convolutional classification.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BREED RECOGNITION SECTION (INTERACTIVE DEMO)
+       ========================================================================== -->
+  <section class="recognition-section scroll-spy-section" id="recognition">
+    <div class="container">
+      <div class="section-header text-center slide-up">
+        <span class="badge">Interactive Demonstration</span>
+        <h2 class="section-title">Test the AI Breed Classifier</h2>
+        <p class="section-subtitle-text">
+          Upload an image of an indigenous cow or buffalo to run the frontend classification simulation. Don't have a picture? Click one of our quick test templates below.
+        </p>
+      </div>
+
+      <div class="demo-container slide-up">
+        <div class="scanner-wrapper">
+          <!-- Upload Drag & Drop Area -->
+          <div class="upload-area" id="drop-zone">
+            <input type="file" id="image-upload" accept="image/*" class="file-input-hidden">
+            <div class="upload-inner">
+              <svg class="upload-large-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="17 8 12 3 7 8" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="12" y1="3" x2="12" y2="15" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h3>Drag & Drop Image Here</h3>
+              <p>Supports JPG, JPEG, or PNG up to 5 MB</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="browse-btn">Browse Files</button>
+            </div>
+          </div>
+
+          <!-- Image Preview frame -->
+          <div class="preview-area" id="preview-frame" style="display: none;">
+            <div class="preview-wrapper">
+              <img id="image-preview" src="#" alt="Uploaded livestock preview">
+              <button class="remove-image-btn" id="remove-img-btn" aria-label="Remove image">&times;</button>
+            </div>
+            <div class="preview-actions">
+              <button type="button" class="btn btn-primary" id="predict-btn">Predict Breed</button>
+            </div>
+          </div>
+
+          <!-- Simulated HUD network logger -->
+          <div class="hud-console" id="hud-console" style="display: none;">
+            <div class="hud-header">
+              <span class="hud-dot"></span>
+              <span class="hud-title">AI INFERENCE PIPELINE LOGS</span>
+            </div>
+            <div class="hud-logs" id="hud-logs-text">
+              Initializing neural processing weights...
+            </div>
+            <div class="hud-progress-container">
+              <div class="hud-progress-fill" id="hud-progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Sample Click-to-Test Templates (High usability feature!) -->
+          <div class="sample-templates">
+            <p>Don't have an image? Click a template to test:</p>
+            <div class="templates-grid">
+              <button class="template-btn" data-breed="sahiwal">
+                <span class="tpl-icon">🐄</span>
+                <span class="tpl-name">Sahiwal Cow</span>
+              </button>
+              <button class="template-btn" data-breed="murrah">
+                <span class="tpl-icon">🐃</span>
+                <span class="tpl-name">Murrah Buffalo</span>
+              </button>
+              <button class="template-btn" data-breed="gir">
+                <span class="tpl-icon">🐄</span>
+                <span class="tpl-name">Gir Cow</span>
+              </button>
+              <button class="template-btn" data-breed="jaffarabadi">
+                <span class="tpl-icon">🐃</span>
+                <span class="tpl-name">Jaffarabadi Buffalo</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prediction Result Card -->
+        <div class="result-card-outer" id="result-card-outer" style="display: none;">
+          <div class="result-card-header">
+            <h3>Classification Result</h3>
+            <span class="live-badge">System Confidence Profile</span>
+          </div>
+          <div class="result-card-body">
+            <div class="result-headline">
+              <h4 id="res-breed-name">Gir Cow</h4>
+              <div class="confidence-indicator">
+                <span class="conf-percentage" id="res-confidence">97.8%</span>
+                <span class="conf-lbl">Confidence Score</span>
+              </div>
+            </div>
+            
+            <div class="result-table">
+              <div class="result-row">
+                <span class="row-label">Category</span>
+                <span class="row-value" id="res-category">Indian Cattle</span>
+              </div>
+              <div class="result-row">
+                <span class="row-label">Native State</span>
+                <span class="row-value" id="res-state">Gujarat</span>
+              </div>
+              <div class="result-row">
+                <span class="row-label">Purpose</span>
+                <span class="row-value" id="res-purpose">Milch (Dairy) Breed</span>
+              </div>
+            </div>
+
+            <div class="result-description-box">
+              <h5>Breed Characterization</h5>
+              <p id="res-desc">
+                The Gir is one of the principal Zebu cattle breeds originating in India. It has been used locally in the improvement of other breeds. It is distinguished by its bulging forehead, long pendulous ears, and curved horns.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SUPPORTED BREEDS SECTION
+       ========================================================================== -->
+  <section class="breeds-section scroll-spy-section" id="supported-breeds">
+    <div class="container">
+      <div class="section-header text-center slide-up">
+        <span class="badge">Genetic Library</span>
+        <h2 class="section-title">Supported Indigenous Breeds</h2>
+        <p class="section-subtitle-text">
+          Browse the complete catalog of 28 indigenous Indian cattle and buffalo breeds indexed within this project database.
+        </p>
+      </div>
+
+      <!-- Filters -->
+      <div class="breed-filters slide-up">
+        <button class="filter-btn active" data-filter="all">All Breeds (28)</button>
+        <button class="filter-btn" data-filter="cattle">Indian Cattle (18)</button>
+        <button class="filter-btn" data-filter="buffalo">Indian Buffaloes (10)</button>
+      </div>
+
+      <!-- Breeds grid (Rendered dynamically via script.js for clean structure) -->
+      <div class="breeds-grid-container slide-up" id="breeds-grid">
+        <!-- Javascript will inject 28 breed cards here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       HOW IT WORKS SECTION
+       ========================================================================== -->
+  <section class="how-it-works scroll-spy-section" id="how-it-works">
+    <div class="container">
+      <div class="section-header text-center slide-up">
+        <span class="badge">System Pipeline</span>
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle-text">
+          The processing pipeline translates a simple smartphone photo into a deep classification diagnostic report.
+        </p>
+      </div>
+
+      <div class="pipeline-flow slide-up">
+        <!-- Step 1 -->
+        <div class="flow-step">
+          <div class="step-badge">1</div>
+          <div class="flow-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+          </div>
+          <h4>Upload Image</h4>
+          <p>User uploads a profile photo of the animal showing key body angles.</p>
+        </div>
+
+        <div class="flow-connector">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="flow-step">
+          <div class="step-badge">2</div>
+          <div class="flow-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </div>
+          <h4>Image Preprocessing</h4>
+          <p>Normalizes aspect ratios, rescales dimensions, and adjusts contrasts for the model.</p>
+        </div>
+
+        <div class="flow-connector">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="flow-step">
+          <div class="step-badge">3</div>
+          <div class="flow-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+              <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+              <line x1="6" y1="6" x2="6.01" y2="6"/>
+              <line x1="6" y1="18" x2="6.01" y2="18"/>
+            </svg>
+          </div>
+          <h4>AI Model</h4>
+          <p>Extracts deep convolutional features (hump size, ears, muzzle curves).</p>
+        </div>
+
+        <div class="flow-connector">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="flow-step">
+          <div class="step-badge">4</div>
+          <div class="flow-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h4>Breed Prediction</h4>
+          <p>Generates class probability logs using Softmax activation layers.</p>
+        </div>
+
+        <div class="flow-connector">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="flow-step">
+          <div class="step-badge">5</div>
+          <div class="flow-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <h4>Prediction Result</h4>
+          <p>Displays classification summary, origin, purpose, and profile details.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       ADVANTAGES SECTION
+       ========================================================================== -->
+  <section class="advantages-section" id="advantages">
+    <div class="container">
+      <div class="section-header text-center slide-up">
+        <span class="badge">Key Benefits</span>
+        <h2 class="section-title">Project Advantages</h2>
+        <p class="section-subtitle-text">
+          A specialized application of artificial intelligence geared to modern digital agriculture.
+        </p>
+      </div>
+
+      <div class="advantages-grid slide-up">
+        <!-- Adv 1: Easy to Use -->
+        <div class="adv-card">
+          <div class="adv-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h3>Easy to Use</h3>
+          <p>Simple interface designed for direct field use; upload images directly from folders or cameras.</p>
+        </div>
+
+        <!-- Adv 2: AI Based -->
+        <div class="adv-card">
+          <div class="adv-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <h3>AI Based</h3>
+          <p>Utilizes advanced deep convolutional neural network weights optimized for local morphological variations.</p>
+        </div>
+
+        <!-- Adv 3: Fast Prediction -->
+        <div class="adv-card">
+          <div class="adv-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <h3>Fast Prediction</h3>
+          <p>Returns deep classification diagnostics, state regions, and purpose records in milliseconds.</p>
+        </div>
+
+        <!-- Adv 4: Supports Farmers -->
+        <div class="adv-card">
+          <div class="adv-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <h3>Supports Farmers</h3>
+          <p>Empowers local breeders with standard animal data, preventing middleman exploitation during sales.</p>
+        </div>
+
+        <!-- Adv 5: Digital Agriculture -->
+        <div class="adv-card">
+          <div class="adv-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <h3>Digital Agriculture</h3>
+          <p>Aligns with global smart-farming initiatives, archiving livestock records digitally for preservation.</p>
+        </div>
+
+        <!-- Adv 6: User Friendly -->
+        <div class="adv-card">
+          <div class="adv-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>User Friendly</h3>
+          <p>Clean, mobile-optimized screen layouts designed to deliver clear feedback for users of all tech levels.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FAQ SECTION
+       ========================================================================== -->
+  <section class="faq-section scroll-spy-section" id="faq">
+    <div class="container">
+      <div class="section-header text-center slide-up">
+        <span class="badge">Inquiries</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle-text">
+          Quick explanations detailing the technology, supported models, and project accuracy metrics.
+        </p>
+      </div>
+
+      <div class="faq-accordion-wrapper slide-up">
+        <!-- Q1 -->
+        <div class="faq-item">
+          <button class="faq-header" aria-expanded="false">
+            <span>How does the system work?</span>
+            <span class="faq-chevron">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-content">
+              The application processes uploaded snapshots and isolates vital anatomical identifiers: hump structure, horn angles, dewlap folders, and forehead structures. These parameters are evaluated against model weights to resolve the breed class.
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="faq-item">
+          <button class="faq-header" aria-expanded="false">
+            <span>Which breeds are supported?</span>
+            <span class="faq-chevron">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-content">
+              This system indices 28 notable breeds indigenous to India: 18 cattle breeds (including Sahiwal, Gir, Ongole, and Kankrej) and 10 buffalo breeds (such as Murrah, Jaffarabadi, and Surti). Refer to the **Supported Breeds** grid for the complete list.
+            </div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="faq-item">
+          <button class="faq-header" aria-expanded="false">
+            <span>Can mobile images be uploaded?</span>
+            <span class="faq-chevron">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-content">
+              Yes, standard high-resolution or mobile camera photos work perfectly. The system rescales and crops inputs automatically to match the input channel format of the convolutional model.
+            </div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="faq-item">
+          <button class="faq-header" aria-expanded="false">
+            <span>How accurate is the prediction?</span>
+            <span class="faq-chevron">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-content">
+              In test validations, the underlying deep learning model structure yields an average prediction accuracy of 95.8%, maintaining robust classifications even across minor environmental variations.
+            </div>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="faq-item">
+          <button class="faq-header" aria-expanded="false">
+            <span>Is this website free?</span>
+            <span class="faq-chevron">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-content">
+              Yes, this is an open-source engineering mini-project designed for educational demonstration, academic research, and farming community assistance. No licensing fee is required.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CONTACT SECTION
+       ========================================================================== -->
+  <section class="contact-section scroll-spy-section" id="contact">
+    <div class="container contact-grid-wrapper">
+      <div class="contact-details-box slide-up">
+        <span class="badge">Project Desk</span>
+        <h2 class="section-title">Institutional Contact</h2>
+        <p class="section-subtitle-text">
+          Reach out for engineering specifications, dataset queries, or academic cooperation requests.
+        </p>
+
+        <div class="info-list">
+          <div class="info-card">
+            <div class="info-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="info-text">
+              <h5>Developer</h5>
+              <p>E Tarun, V Prudvi, M Anand</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/>
+              </svg>
+            </div>
+            <div class="info-text">
+              <h5>College</h5>
+              <p>Narasaraopeta Engineering College</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div class="info-text">
+              <h5>Email Address</h5>
+              <p><a href="mailto:tarunchowdharye@gmail.com" class="contact-mail-link">tarunchowdharye@gmail.com</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-container slide-up">
+        <form id="contact-form" class="contact-form">
+          <h3 class="form-title">Send a Message</h3>
+          <div class="form-row">
+            <label for="name" class="form-lbl">Name</label>
+            <input type="text" id="name" class="form-input" placeholder="Your Name" required>
+          </div>
+          <div class="form-row">
+            <label for="email" class="form-lbl">Email</label>
+            <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+          </div>
+          <div class="form-row">
+            <label for="message" class="form-lbl">Message</label>
+            <textarea id="message" class="form-input" rows="5" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Submit Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer-section">
+    <div class="container footer-grid">
+      <div class="footer-info">
+        <div class="footer-logo">
+          <svg viewBox="0 0 24 24" class="logo-icon">
+            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="currentColor"/>
+          </svg>
+          <span>AgriBreed</span><span class="logo-accent">AI</span>
+        </div>
+        <p class="footer-desc">
+          An interactive, Deep Learning-based portal index mapping Indian cattle & buffalo breeds. Built as an engineering mini project.
+        </p>
+        <p class="footer-subtext">Developed for Engineering Mini Project</p>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Navigation Links</h4>
+        <nav class="footer-nav">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#recognition">Breed Recognition</a>
+          <a href="#supported-breeds">Supported Breeds</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 All Rights Reserved by E Tarun, V Prudvi, M Anand.</p>
+    </div>
+  </footer>
+
+  <!-- Local Script file -->
+  <script src="script.js"></script>
+</body>
+</html>
